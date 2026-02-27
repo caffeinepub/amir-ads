@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Sora (body) ── */
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Bricolage Grotesque (display) ── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Amir Ads — Dark Authority Theme */
+    /* #0F0F14 → charcoal base */
+    --background: 0.09 0.008 275;
+    /* #E8EAF0 → cool off-white */
+    --foreground: 0.92 0.01 260;
+    /* card: #1E1535 deep purple card */
+    --card: 0.14 0.03 285;
+    --card-foreground: 0.92 0.01 260;
+    /* popover */
+    --popover: 0.12 0.025 285;
+    --popover-foreground: 0.92 0.01 260;
+    /* primary: electric blue #2EA3FF */
+    --primary: 0.65 0.19 230;
+    --primary-foreground: 0.98 0 0;
+    /* secondary: deep purple #2E1A47 */
+    --secondary: 0.22 0.06 290;
+    --secondary-foreground: 0.92 0.01 260;
+    /* muted */
+    --muted: 0.18 0.025 280;
+    --muted-foreground: 0.62 0.03 260;
+    /* accent: electric blue lighter */
+    --accent: 0.65 0.19 230;
+    --accent-foreground: 0.98 0 0;
+    /* destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    /* border */
+    --border: 0.28 0.04 280;
+    --input: 0.22 0.035 280;
+    --ring: 0.65 0.19 230;
+
+    /* charts */
+    --chart-1: 0.65 0.19 230;
+    --chart-2: 0.55 0.15 280;
+    --chart-3: 0.75 0.1 170;
+    --chart-4: 0.65 0.18 50;
+    --chart-5: 0.7 0.22 20;
+
+    /* sidebar */
+    --sidebar: 0.12 0.025 285;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.65 0.19 230;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.18 0.025 280;
+    --sidebar-accent-foreground: 0.92 0.01 260;
+    --sidebar-border: 0.28 0.04 280;
+    --sidebar-ring: 0.65 0.19 230;
+
+    /* Custom brand tokens */
+    --brand-purple: 0.22 0.09 290;
+    --brand-blue: 0.65 0.19 230;
+    --brand-bg-base: 0.09 0.008 275;
+    --brand-bg-card: 0.14 0.03 285;
+    --brand-glow: 0.65 0.19 230;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: oklch(0.09 0.008 275);
+  }
+}
+
+/* ── Custom Utilities ── */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, oklch(0.65 0.19 230), oklch(0.75 0.14 200));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(160deg, oklch(0.12 0.035 290) 0%, oklch(0.09 0.008 275) 60%, oklch(0.10 0.025 280) 100%);
+  }
+
+  .card-service {
+    background: oklch(0.14 0.03 285);
+    border-left: 3px solid oklch(0.65 0.19 230);
+    box-shadow: 0 4px 24px oklch(0.05 0.01 280 / 0.8), 0 0 0 1px oklch(0.28 0.04 280 / 0.5);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 30px oklch(0.65 0.19 230 / 0.25), 0 0 60px oklch(0.65 0.19 230 / 0.1);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px oklch(0.22 0.09 290 / 0.6), 0 0 80px oklch(0.22 0.09 290 / 0.3);
+  }
+
+  .btn-pulse {
+    animation: pulse-blue 2.5s ease-in-out infinite;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes pulse-blue {
+  0%, 100% {
+    box-shadow: 0 0 0 0 oklch(0.65 0.19 230 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 14px oklch(0.65 0.19 230 / 0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease forwards;
+}
+
+.animate-draw-line {
+  animation: draw-line 2s ease-out forwards;
+}
